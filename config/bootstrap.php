@@ -25,6 +25,7 @@ use nur\v\vp\AppDevauthPage;
 use nur\v\vp\AppExtauthPage;
 use nur\v\vp\AppHealthcheckPage;
 use nur\v\vp\AppLogoutPage;
+use web\init\SubpathRouteManager;
 use web\pages\IndexPage;
 use web\pages\LoginPage;
 
@@ -60,6 +61,7 @@ class bootstrap {
   }
 
   function configure__routes() {
+    route::set_manager_class(SubpathRouteManager::class);
     route::add(["_hk.php", AppHealthcheckPage::class]);
     route::add(["_casauth.php", AppCasauthPage::class]);
     route::add(["_extauth.php", AppExtauthPage::class]);
