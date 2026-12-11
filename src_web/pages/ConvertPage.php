@@ -208,7 +208,7 @@ class ConvertPage extends APvPage {
         v::li([
           v::a([
             "id" => "view-link",
-            "href" => getenv("BASE_URL").page::bu(ViewPage::class, [
+            "href" => rtrim(getenv("BASE_URL"), "/")."/".page::bu(ViewPage::class, [
                 "n" => $this->name,
               ]),
             "target" => "_blank",
